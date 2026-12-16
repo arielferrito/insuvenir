@@ -22,56 +22,35 @@ document.addEventListener(
 
 async function cargarProducto() {
 
-    const parametros =
-        new URLSearchParams(
-            window.location.search
-        );
-
-    const familia =
-        parametros.get("familia");
+    const parametros = new URLSearchParams(window.location.search);
+    const familia = parametros.get("familia");
 
     if (!familia) {
-
-        mostrarError(
-            "No se indicó qué producto abrir."
-        );
-
+        mostrarError("No se indicó qué producto abrir.");
         return;
     }
 
     const productoGuardado = obtenerProductoGuardado_(familia);
 
-if (productoGuardado) {
-    mostrarFicha(productoGuardado);
-}
-        return;
+    if (productoGuardado) {
+        mostrarFicha(productoGuardado);
     }
 
     try {
 
-        const respuesta =
-            await fetch(
-                API_URL,
-                {
-                    cache: "no-store"
-                }
-            );
+        const respuesta = await fetch(API_URL, {
+            cache: "no-store"
+        });
 
         if (!respuesta.ok) {
-
-            throw new Error(
-                "No se pudo consultar la API."
-            );
+            throw new Error("No se pudo consultar la API.");
         }
 
-        const productos =
-            await respuesta.json();
+        const productos = await respuesta.json();
 
         if (!Array.isArray(productos)) {
-
             throw new Error(
-                productos.error ||
-                "La API devolvió un formato incorrecto."
+                productos.error || "La API devolvió un formato incorrecto."
             );
         }
 
@@ -80,18 +59,10 @@ if (productoGuardado) {
             JSON.stringify(productos)
         );
 
-        const producto =
-            buscarProductoPorFamilia_(
-                productos,
-                familia
-            );
+        const producto = buscarProductoPorFamilia_(productos, familia);
 
         if (!producto) {
-
-            mostrarError(
-                "No encontramos este producto."
-            );
-
+            mostrarError("No encontramos este producto.");
             return;
         }
 
@@ -101,12 +72,11 @@ if (productoGuardado) {
 
         console.error(error);
 
-        mostrarError(
-            "No pudimos cargar el producto."
-        );
+        if (!productoGuardado) {
+            mostrarError("No pudimos cargar el producto.");
+        }
     }
 }
-
 
 /* ===========================
    PRODUCTO GUARDADO
