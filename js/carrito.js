@@ -4,15 +4,75 @@
 
 const CLAVE_CARRITO = "insuvenir_carrito_v1";
 const WHATSAPP_CARRITO = "5492233464815";
+const API_URL_CARRITO = "https://script.google.com/macros/s/AKfycbyAl92YO1VnX5yzVG2ueFYCKtP6lGhmB0K4V7CiEDbtCNuCjknRBnB9YhyMTjyJt55O/exec";
 
 
 document.addEventListener(
     "DOMContentLoaded",
-    () => {
+    async () => {
         crearInterfazCarrito_();
+
+        await sincronizarPreciosCarrito_();
+
         renderizarCarrito_();
     }
 );
+async function sincronizarPreciosCarrito_() {
+
+    const carrito = leerCarrito_();
+
+    if (carrito.length === 0) return;
+
+    try {
+
+        const respuesta = await fetch(
+            API_URL_CARRITO,
+            { cache: "no-store" }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo consultar la API.");
+        }
+
+        const productos = await respuesta.json();
+
+        if (!Array.isArray(productos)) {
+            throw new Error("La API devolvió datos incorrectos.");
+        }
+
+        carrito.forEach(item => {
+
+            const productoActualizado = productos.find(
+                producto =>
+                    String(producto.familia).trim() ===
+                    String(item.familia).trim()
+            );
+
+            if (!productoActualizado) return;
+
+            item.nombre =
+                productoActualizado.nombreComercial ||
+                productoActualizado.producto ||
+                item.nombre;
+
+            item.precio1 = Number(productoActualizado.precio1 || 0);
+            item.precio2 = Number(productoActualizado.precio2 || 0);
+            item.precio3 = Number(productoActualizado.precio3 || 0);
+
+        });
+
+        guardarCarrito_(carrito);
+
+    } catch (error) {
+
+        console.error(
+            "No se pudieron actualizar los precios del carrito:",
+            error
+        );
+
+    }
+
+}
 
 /* ===========================
    API PUBLICA
