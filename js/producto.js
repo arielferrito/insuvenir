@@ -39,17 +39,11 @@ async function cargarProducto() {
         return;
     }
 
-    const productoGuardado =
-        obtenerProductoGuardado_(
-            familia
-        );
+    const productoGuardado = obtenerProductoGuardado_(familia);
 
-    if (productoGuardado) {
-
-        mostrarFicha(
-            productoGuardado
-        );
-
+if (productoGuardado) {
+    mostrarFicha(productoGuardado);
+}
         return;
     }
 
