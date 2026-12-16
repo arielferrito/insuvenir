@@ -58,48 +58,38 @@ window.InsuvenirCarrito = {
 
         if (existente) {
 
-            const nuevaCantidad =
-                existente.cantidad +
-                cantidad;
+    const nuevaCantidad =
+        existente.cantidad + cantidad;
 
-            existente.cantidad =
-                Math.min(
-                    nuevaCantidad,
-                    stockMax
-                );
+    existente.cantidad =
+        Math.min(nuevaCantidad, stockMax);
 
-            existente.stockMax =
-                stockMax;
+    existente.stockMax = stockMax;
 
-        } else {
+    existente.nombre = datos.nombre || existente.nombre;
+    existente.precio1 = Number(datos.precio1 || 0);
+    existente.precio2 = Number(datos.precio2 || 0);
+    existente.precio3 = Number(datos.precio3 || 0);
+    existente.foto = datos.foto || existente.foto;
 
-            carrito.push({
+} else {
 
-                clave,
+    carrito.push({
 
-                familia,
+        clave,
+        familia,
+        nombre: String(datos.nombre || "Producto"),
+        color,
+        cantidad: Math.min(cantidad, stockMax),
+        stockMax,
+        precio1: Number(datos.precio1 || 0),
+        precio2: Number(datos.precio2 || 0),
+        precio3: Number(datos.precio3 || 0),
+        foto: String(datos.foto || "")
 
-                nombre:
-                    String(
-                        datos.nombre ||
-                        "Producto"
-                    ),
+    });
 
-                color,
-
-                cantidad:
-                    Math.min(
-                        cantidad,
-                        stockMax
-                    ),
-
-                stockMax,
-
-               existente.nombre = datos.nombre;
-               existente.precio1 = datos.precio1;
-               existente.precio2 = datos.precio2;
-               existente.precio3 = datos.precio3;
-               existente.foto = datos.foto;
+}
 
                 precio1:
                     Number(
