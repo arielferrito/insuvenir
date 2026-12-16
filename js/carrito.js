@@ -14,7 +14,6 @@ document.addEventListener(
     }
 );
 
-
 /* ===========================
    API PUBLICA
 =========================== */
@@ -55,66 +54,51 @@ window.InsuvenirCarrito = {
                     item.clave === clave
             );
 
-
         if (existente) {
 
-    const nuevaCantidad =
-        existente.cantidad + cantidad;
+            const nuevaCantidad =
+                existente.cantidad + cantidad;
 
-    existente.cantidad =
-        Math.min(nuevaCantidad, stockMax);
+            existente.cantidad =
+                Math.min(nuevaCantidad, stockMax);
 
-    existente.stockMax = stockMax;
+            existente.stockMax = stockMax;
 
-    existente.nombre = datos.nombre || existente.nombre;
-    existente.precio1 = Number(datos.precio1 || 0);
-    existente.precio2 = Number(datos.precio2 || 0);
-    existente.precio3 = Number(datos.precio3 || 0);
-    existente.foto = datos.foto || existente.foto;
+            existente.nombre =
+                datos.nombre || existente.nombre;
 
-} else {
+            existente.precio1 =
+                Number(datos.precio1 || 0);
 
-    carrito.push({
+            existente.precio2 =
+                Number(datos.precio2 || 0);
 
-        clave,
-        familia,
-        nombre: String(datos.nombre || "Producto"),
-        color,
-        cantidad: Math.min(cantidad, stockMax),
-        stockMax,
-        precio1: Number(datos.precio1 || 0),
-        precio2: Number(datos.precio2 || 0),
-        precio3: Number(datos.precio3 || 0),
-        foto: String(datos.foto || "")
+            existente.precio3 =
+                Number(datos.precio3 || 0);
 
-    });
+            existente.foto =
+                datos.foto || existente.foto;
 
-}
+        } else {
 
-                precio1:
-                    Number(
-                        datos.precio1 || 0
-                    ),
+            carrito.push({
 
-                precio2:
-                    Number(
-                        datos.precio2 || 0
-                    ),
+                clave,
+                familia,
+                nombre: String(datos.nombre || "Producto"),
+                color,
+                cantidad: Math.min(cantidad, stockMax),
+                stockMax,
 
-                precio3:
-                    Number(
-                        datos.precio3 || 0
-                    ),
+                precio1: Number(datos.precio1 || 0),
+                precio2: Number(datos.precio2 || 0),
+                precio3: Number(datos.precio3 || 0),
 
-                foto:
-                    String(
-                        datos.foto || ""
-                    )
+                foto: String(datos.foto || "")
 
             });
 
         }
-
 
         guardarCarrito_(carrito);
 
@@ -127,17 +111,16 @@ window.InsuvenirCarrito = {
         return true;
     },
 
-
     abrir() {
         abrirCarrito_();
     },
-
 
     cantidad() {
         return leerCarrito_().length;
     }
 
 };
+
 
 /* ===========================
    STORAGE
