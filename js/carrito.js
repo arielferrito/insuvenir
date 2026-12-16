@@ -95,6 +95,12 @@ window.InsuvenirCarrito = {
 
                 stockMax,
 
+               existente.nombre = datos.nombre;
+               existente.precio1 = datos.precio1;
+               existente.precio2 = datos.precio2;
+               existente.precio3 = datos.precio3;
+               existente.foto = datos.foto;
+
                 precio1:
                     Number(
                         datos.precio1 || 0
@@ -142,13 +148,6 @@ window.InsuvenirCarrito = {
     }
 
 };
-
-existente.nombre = datos.nombre;
-existente.precio1 = datos.precio1;
-existente.precio2 = datos.precio2;
-existente.precio3 = datos.precio3;
-existente.foto = datos.foto;
-
 
 /* ===========================
    STORAGE
